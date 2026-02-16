@@ -57,7 +57,7 @@ const Contact = () => {
     setIsSubmitting(true);
     const service_id = import.meta.env.VITE_SERVICE_ID;
     const template_id = import.meta.env.VITE_TEMPLATE_ID;
-    const public_id = import.meta.env.VITE_PUBLIC_KEY;
+    const public_id = import.meta.env.VITE_PUBLIC_ID;
 
     try {
       
