@@ -6,6 +6,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { DomainSwitcher } from "@/components/DomainSwitcher";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import avatarLogo from "@/assets/avatar-logo.jpg";
 
 const navItems = [
   { path: "/", label: "Home" },
@@ -17,9 +18,10 @@ const navItems = [
 
 interface NavbarProps {
   onOpenCommand?: () => void;
+  logoVisible?: boolean;
 }
 
-export function Navbar({ onOpenCommand }: NavbarProps) {
+export function Navbar({ onOpenCommand, logoVisible = true }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -52,11 +54,19 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
         {/* Brand */}
         <NavLink to="/" className="group flex items-center gap-2.5">
           <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="gradient-bg flex h-8 w-8 items-center justify-center rounded-lg font-mono text-sm font-bold text-primary-foreground shadow-sm shadow-primary/25"
+            id="navbar-logo-slot"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            className={cn(
+              "relative h-9 w-9 overflow-hidden rounded-full bg-white ring-2 ring-primary/40 shadow-sm transition-opacity duration-150",
+              logoVisible ? "opacity-100" : "opacity-0"
+            )}
           >
-            A
+            <img
+              src={avatarLogo}
+              alt="Arunkumar logo"
+              className="h-full w-full object-cover object-[42%_22%]"
+            />
           </motion.div>
           <span className="text-base font-bold tracking-tight">
             Arunkumar<span className="text-primary">.</span>

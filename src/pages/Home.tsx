@@ -2,13 +2,17 @@ import { motion, Variants } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
+  Building2,
   Download,
   Flame,
   Github,
+  GraduationCap,
   Linkedin,
   Lock,
   Mail,
   MapPin,
+  Settings,
   Sparkles,
   Terminal,
 } from "lucide-react";
@@ -21,6 +25,7 @@ import { SpotlightCard } from "@/components/SpotlightCard";
 import { PowerCalculator } from "@/components/PowerCalculator";
 import { useDomain } from "@/context/DomainContext";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
+import avatarLogo from "@/assets/avatar-logo.jpg";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -65,30 +70,36 @@ const Home = () => {
   return (
     <PageTransition>
       {/* Hero Section */}
-      <section className="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden pt-24 pb-16 lg:pt-28 lg:pb-20">
-        {/* Lightweight Static Gradient & Grid Backdrop */}
+      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pb-20">
+        {/* Lightweight Domain-Specific Static Backdrop */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
         >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,hsl(var(--primary)/0.14),transparent_42%),radial-gradient(circle_at_85%_75%,hsl(var(--primary)/0.1),transparent_40%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,hsl(var(--primary)/0.14),transparent_44%),radial-gradient(circle_at_85%_78%,hsl(var(--primary)/0.1),transparent_42%)]" />
           <div
-            className="absolute inset-0 opacity-[0.28] dark:opacity-[0.16]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, hsl(var(--border)/0.45) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)/0.45) 1px, transparent 1px)",
-              backgroundSize: "56px 56px",
-              maskImage:
-                "radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%)",
-            }}
+            className="absolute inset-0 opacity-[0.26] dark:opacity-[0.16]"
+            style={
+              isPower
+                ? {
+                    backgroundImage:
+                      "radial-gradient(hsl(var(--primary)/0.45) 1px, transparent 1px)",
+                    backgroundSize: "24px 24px",
+                  }
+                : {
+                    backgroundImage:
+                      "linear-gradient(to right, hsl(var(--border)/0.45) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)/0.45) 1px, transparent 1px)",
+                    backgroundSize: "52px 52px",
+                  }
+            }
           />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
         </div>
 
-        <div className="container relative z-10">
+        <div className="container relative z-10 px-4 sm:px-6">
           <div
             key={domain}
-            className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10"
+            className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-10"
           >
             {/* Left Content */}
             <motion.div
@@ -99,31 +110,31 @@ const Home = () => {
             >
               <motion.div
                 variants={itemVariants}
-                className="mb-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+                className="mb-5 flex flex-wrap items-center justify-center gap-2 sm:mb-6 sm:gap-3 lg:justify-start"
               >
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary sm:text-sm">
-                  <span className="relative flex h-2 w-2">
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-[11px] font-medium text-primary sm:px-3.5 sm:py-1.5 sm:text-sm">
+                  <span className="relative flex h-2 w-2 shrink-0">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
                   </span>
                   {data.home.availability}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs text-muted-foreground backdrop-blur-sm sm:text-sm">
-                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/80 px-3 py-1 text-[11px] text-muted-foreground sm:py-1.5 sm:text-sm">
+                  <MapPin className="h-3 w-3 shrink-0 text-primary sm:h-3.5 sm:w-3.5" />
                   {data.home.location}
                 </span>
               </motion.div>
 
               <motion.p
                 variants={itemVariants}
-                className="mb-3 font-mono text-sm font-medium text-primary"
+                className="mb-2.5 font-mono text-xs font-medium text-primary sm:mb-3 sm:text-sm"
               >
                 {data.home.eyebrow}
               </motion.p>
 
               <motion.h1
                 variants={itemVariants}
-                className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-[4.15rem] lg:leading-[1.08]"
+                className="mb-4 text-[2rem] font-bold leading-[1.12] tracking-tight sm:mb-6 sm:text-5xl md:text-6xl lg:text-[4.05rem] lg:leading-[1.08]"
               >
                 {data.home.headlinePrefix}
                 <span className="gradient-text">
@@ -134,21 +145,21 @@ const Home = () => {
 
               <motion.p
                 variants={itemVariants}
-                className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0"
+                className="mx-auto mb-7 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:mb-8 sm:text-lg lg:mx-0"
               >
                 {data.home.bio}
               </motion.p>
 
               <motion.div
                 variants={itemVariants}
-                className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start"
+                className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
               >
                 <Link to="/projects" className="w-full sm:w-auto">
                   <Button
                     size="lg"
-                    className="gradient-bg w-full gap-2 px-7 text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5 sm:w-auto"
+                    className="gradient-bg w-full gap-2 px-6 text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-7"
                   >
-                    {isPower ? "View Plant Studies" : "View Projects"}
+                    {isPower ? "View Plant Highlights" : "View Projects"}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 </Link>
@@ -162,22 +173,22 @@ const Home = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="w-full gap-2 border-border bg-card/60 px-7 backdrop-blur-sm transition-transform hover:-translate-y-0.5 sm:w-auto"
+                    className="w-full gap-2 border-border bg-card/80 px-6 transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-7"
                   >
                     <Download className="h-4 w-4" />
-                    Download Resume
+                    {isPower ? "Power Plant Resume" : "IT Resume"}
                   </Button>
                 </a>
               </motion.div>
 
               <motion.div
                 variants={itemVariants}
-                className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+                className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3 lg:justify-start"
               >
-                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-xs">
                   Connect
                 </span>
-                <span className="h-px w-8 bg-border" />
+                <span className="hidden h-px w-8 bg-border sm:inline-block" />
                 {socialLinks.map((link) => (
                   <a
                     key={link.label}
@@ -189,7 +200,7 @@ const Home = () => {
                         : undefined
                     }
                     aria-label={link.label}
-                    className="rounded-lg border border-border bg-card/70 p-2 text-muted-foreground backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
+                    className="rounded-lg border border-border bg-card/80 p-2 text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary"
                   >
                     <link.icon className="h-4 w-4" />
                   </a>
@@ -198,111 +209,211 @@ const Home = () => {
                 <button
                   type="button"
                   onClick={() => setDomain(isPower ? "it" : "power")}
-                  className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10 sm:ml-1"
                 >
-                  {isPower ? "Switch to IT view" : "Switch to Power Plant view"}
+                  {isPower ? "Switch to IT view" : "Switch to Power view"}
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </motion.div>
             </motion.div>
 
-            {/* Right Interactive-Style Profile Card */}
+            {/* Right Card — Distinct Design per Mode */}
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -4 }}
-              className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+              className="relative mx-auto w-full min-w-0 max-w-md lg:col-span-5 lg:max-w-none"
             >
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl card-shadow transition-shadow duration-300 hover:glow-shadow">
-                {/* Window Header */}
-                <div className="flex items-center justify-between border-b border-border/80 bg-muted/40 px-4 py-3">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
-                    <Terminal className="h-3.5 w-3.5 text-primary" />
-                    {data.home.cardFilename}
-                  </span>
-                  <span className="h-2.5 w-10" aria-hidden="true" />
-                </div>
+              {isPower ? (
+                /* Power Plant Engineer Dossier Card */
+                <div className="relative overflow-hidden rounded-2xl border border-primary/25 bg-card shadow-xl card-shadow transition-shadow duration-300 hover:glow-shadow">
+                  <div className="gradient-bg h-1.5 w-full" />
 
-                {/* Staggered Code Snippet */}
-                <div className="p-5 font-mono text-[13px] leading-6 sm:p-6 sm:text-sm sm:leading-7">
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3, duration: 0.35 }}
-                    className="text-muted-foreground"
-                  >
-                    <span className="text-primary">const</span>{" "}
-                    <span className="text-foreground">
-                      {data.home.cardObjectName}
-                    </span>{" "}
-                    = {"{"}
-                  </motion.div>
-                  {data.home.codeLines.map((line, idx) => (
-                    <motion.div
-                      key={line.key}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: 0.38 + idx * 0.07,
-                        duration: 0.35,
-                        ease: "easeOut",
-                      }}
-                      className="pl-4"
-                    >
-                      <span className="text-muted-foreground">{line.key}:</span>{" "}
-                      <span
-                        className={
-                          line.highlight
-                            ? "font-semibold text-primary"
-                            : isPower
-                              ? "text-amber-600 dark:text-amber-400"
-                              : "text-emerald-600 dark:text-emerald-400"
-                        }
-                      >
-                        {line.value}
-                      </span>
-                      ,
-                    </motion.div>
-                  ))}
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.85, duration: 0.35 }}
-                    className="text-muted-foreground"
-                  >
-                    {"};"}
-                    <motion.span
-                      animate={{ opacity: [1, 0, 1] }}
-                      transition={{ duration: 1, repeat: Infinity }}
-                      className="ml-1 inline-block h-4 w-2 translate-y-0.5 bg-primary align-baseline"
-                    />
-                  </motion.div>
-                </div>
-
-                {/* Card Footer Metrics */}
-                <div className="grid grid-cols-3 divide-x divide-border border-t border-border/80 bg-muted/25 text-center">
-                  {data.home.metrics.map((metric) => (
-                    <div key={metric.label} className="px-3 py-3.5">
-                      <p
-                        className={`text-lg font-bold ${
-                          metric.accent ? "text-primary" : "text-foreground"
-                        }`}
-                      >
-                        {metric.value}
+                  <div className="flex items-center gap-3.5 border-b border-border/80 p-4 sm:p-5">
+                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-primary/40">
+                      <img
+                        src={avatarLogo}
+                        alt="Arunkumar S"
+                        className="h-full w-full object-cover object-[42%_22%]"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="truncate text-base font-bold tracking-tight sm:text-lg">
+                        Arunkumar S
+                      </h2>
+                      <p className="truncate text-xs font-medium text-primary sm:text-sm">
+                        Power Plant Engineer
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
-                        {metric.label}
+                      <p className="truncate text-[11px] text-muted-foreground">
+                        B.E. Mechanical • PGDC (NPTI)
                       </p>
                     </div>
-                  ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2.5 p-4 sm:gap-3 sm:p-5">
+                    <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-muted/25 p-3">
+                      <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                          Education
+                        </p>
+                        <p className="text-xs font-semibold text-foreground sm:text-sm">
+                          PGDC Power Plant • NPTI Neyveli (2027)
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          B.E. Mech • UCE Panruti (2025, 74.7%)
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-muted/25 p-3">
+                      <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                          Plant Experience
+                        </p>
+                        <p className="text-xs font-semibold text-foreground sm:text-sm">
+                          NLC India Limited • TPS-II (6 Months)
+                        </p>
+                        <p className="text-[11px] text-muted-foreground">
+                          LHS Division • Lignite Handling & SAP ERP
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-muted/25 p-3">
+                      <Settings className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                          Certified CAD / CAE
+                        </p>
+                        <p className="text-xs font-semibold text-foreground sm:text-sm">
+                          AutoCAD • CATIA V5 • SolidWorks • Creo • ANSYS
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
+                      <Award className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <div className="min-w-0">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-primary">
+                          Highlight
+                        </p>
+                        <p className="text-xs font-semibold text-foreground sm:text-sm">
+                          1st Place — CAD Craft & Paper Presentation (’24)
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 divide-x divide-border border-t border-border/80 bg-muted/25 text-center">
+                    {data.home.metrics.map((metric) => (
+                      <div key={metric.label} className="px-2 py-3 sm:px-3 sm:py-3.5">
+                        <p
+                          className={`text-base font-bold sm:text-lg ${
+                            metric.accent ? "text-primary" : "text-foreground"
+                          }`}
+                        >
+                          {metric.value}
+                        </p>
+                        <p className="text-[10px] text-muted-foreground sm:text-[11px]">
+                          {metric.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              ) : (
+                /* IT Developer IDE Code Card */
+                <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl card-shadow transition-shadow duration-300 hover:glow-shadow">
+                  {/* Window Header */}
+                  <div className="flex items-center justify-between border-b border-border/80 bg-muted/40 px-4 py-3">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground sm:text-xs">
+                      <Terminal className="h-3.5 w-3.5 text-primary" />
+                      {data.home.cardFilename}
+                    </span>
+                    <span className="h-2.5 w-8 sm:w-10" aria-hidden="true" />
+                  </div>
+
+                  {/* Staggered Code Snippet */}
+                  <div className="overflow-x-auto p-4 font-mono text-[12px] leading-6 sm:p-6 sm:text-sm sm:leading-7">
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3, duration: 0.35 }}
+                      className="text-muted-foreground"
+                    >
+                      <span className="text-primary">const</span>{" "}
+                      <span className="text-foreground">
+                        {data.home.cardObjectName}
+                      </span>{" "}
+                      = {"{"}
+                    </motion.div>
+                    {data.home.codeLines.map((line, idx) => (
+                      <motion.div
+                        key={line.key}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          delay: 0.38 + idx * 0.07,
+                          duration: 0.35,
+                          ease: "easeOut",
+                        }}
+                        className="break-words pl-3 sm:pl-4"
+                      >
+                        <span className="text-muted-foreground">{line.key}:</span>{" "}
+                        <span
+                          className={
+                            line.highlight
+                              ? "font-semibold text-primary"
+                              : "text-emerald-600 dark:text-emerald-400"
+                          }
+                        >
+                          {line.value}
+                        </span>
+                        ,
+                      </motion.div>
+                    ))}
+                    <motion.div
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.85, duration: 0.35 }}
+                      className="text-muted-foreground"
+                    >
+                      {"};"}
+                      <motion.span
+                        animate={{ opacity: [1, 0, 1] }}
+                        transition={{ duration: 1, repeat: Infinity }}
+                        className="ml-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-primary align-baseline sm:h-4 sm:w-2"
+                      />
+                    </motion.div>
+                  </div>
+
+                  {/* Card Footer Metrics */}
+                  <div className="grid grid-cols-3 divide-x divide-border border-t border-border/80 bg-muted/25 text-center">
+                    {data.home.metrics.map((metric) => (
+                      <div key={metric.label} className="px-2 py-3 sm:px-3 sm:py-3.5">
+                        <p
+                          className={`text-base font-bold sm:text-lg ${
+                            metric.accent ? "text-primary" : "text-foreground"
+                          }`}
+                        >
+                          {metric.value}
+                        </p>
+                        <p className="text-[10px] text-muted-foreground sm:text-[11px]">
+                          {metric.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </motion.div>
           </div>
         </div>

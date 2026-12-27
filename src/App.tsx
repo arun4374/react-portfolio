@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -13,6 +13,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { CommandPalette } from "@/components/CommandPalette";
+import { IntroSplash } from "@/components/IntroSplash";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -52,7 +53,12 @@ function AnimatedRoutes() {
 
 function AppShell() {
   const [commandOpen, setCommandOpen] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const { domain } = useDomain();
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
 
   useEffect(() => {
     document.title = PORTFOLIO_DATA[domain].pageTitle;
@@ -62,9 +68,13 @@ function AppShell() {
     <HashRouter>
       <ScrollToTop />
       <ScrollProgress />
+      {!introDone && <IntroSplash onComplete={handleIntroComplete} />}
       <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
       <div className="flex min-h-screen flex-col">
-        <Navbar onOpenCommand={() => setCommandOpen(true)} />
+        <Navbar
+          onOpenCommand={() => setCommandOpen(true)}
+          logoVisible={introDone}
+        />
         <main className="flex-1">
           <AnimatedRoutes />
         </main>
