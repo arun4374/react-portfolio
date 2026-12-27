@@ -1,104 +1,192 @@
 import { motion } from "framer-motion";
-import { Code2, Database, Cloud, Brain } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  Mail,
+  MapPin,
+  Sparkles,
+  User,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { SectionHeading } from "@/components/SectionHeading";
-
-const techStack = [
-  { name: "Java", color: "bg-orange-500/10 text-orange-600 dark:text-orange-400" },
-  { name: "Python", color: "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400" },
-  { name: "JavaScript", color: "bg-amber-500/10 text-amber-600 dark:text-amber-400" },
-  { name: "React.js", color: "bg-sky-500/10 text-sky-600 dark:text-sky-400" },
-  { name: "Tailwind CSS", color: "bg-teal-500/10 text-teal-600 dark:text-teal-400" },
-  { name: "Bootstrap", color: "bg-purple-500/10 text-purple-600 dark:text-purple-400" },
-  { name: "MySQL", color: "bg-blue-500/10 text-blue-600 dark:text-blue-400" },
-  { name: "Docker", color: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400" },
-  { name: "Git & GitHub", color: "bg-foreground/10 text-foreground" },
-];
-
-const interests = [
-  {
-    icon: Code2,
-    title: "Full Stack Development",
-    description: "Building complete web applications from frontend to backend",
-  },
-  {
-    icon: Database,
-    title: "API & Backend Systems",
-    description: "Designing secure and optimized REST APIs",
-  },
-  {
-    icon: Cloud,
-    title: "Cloud & DevOps",
-    description: "Exploring deployment, Docker, and cloud-based systems",
-  },
-  {
-    icon: Brain,
-    title: "AI Tools & Automation",
-    description: "Using GenAI APIs to solve real-world problems",
-  },
-];
+import { SpotlightCard } from "@/components/SpotlightCard";
+import { useDomain } from "@/context/DomainContext";
+import { PORTFOLIO_DATA } from "@/data/portfolioData";
 
 const About = () => {
+  const { domain } = useDomain();
+  const domainData = PORTFOLIO_DATA[domain];
+  const data = domainData.about;
+
+  const quickFacts = [
+    { label: "Location", value: "Cuddalore, Tamil Nadu, India", icon: MapPin },
+    { label: "Role", value: data.snapshotRole, icon: User },
+    { label: "Focus", value: data.snapshotFocus, icon: Sparkles },
+    { label: "Email", value: "arunkumar2003128@gmail.com", icon: Mail },
+  ];
+
   return (
     <PageTransition>
-      <main className="pt-24 pb-16">
-        <div className="container">
-          <SectionHeading
-            title="About Me"
-            subtitle="A full stack developer focused on building practical and scalable solutions"
-          />
+      <div className="pt-28 pb-20">
+        <div key={domain} className="container">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mx-auto mb-16 max-w-3xl text-center"
+          >
+            <p className="mb-3 font-mono text-xs font-medium uppercase tracking-wider text-primary">
+              {data.eyebrow}
+            </p>
+            <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
+              {data.headlinePrefix}
+              <span className="gradient-text">{data.headlineHighlight}</span>
+            </h1>
+            <p className="text-base text-muted-foreground sm:text-lg">
+              {data.subtitle}
+            </p>
+          </motion.div>
 
-          {/* Introduction */}
-          <AnimatedSection className="max-w-3xl mx-auto mb-16">
-            <div className="prose prose-lg dark:prose-invert mx-auto">
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="text-lg text-muted-foreground leading-relaxed"
-              >
-                I'm Arunkumar S, a Full Stack Web Developer from Tamil Nadu, India.
-                I have hands-on experience building real-world web applications
-                using React.js, JavaScript, MySQL, and modern UI frameworks.
-                I enjoy converting ideas into functional, user-friendly products.
-              </motion.p>
+          {/* Intro + Quick Facts */}
+          <AnimatedSection className="mb-20">
+            <div className="grid items-start gap-8 lg:grid-cols-12">
+              <div className="rounded-2xl border border-border bg-card p-6 card-shadow sm:p-8 lg:col-span-7">
+                <h2 className="mb-5 text-xl font-semibold tracking-tight sm:text-2xl">
+                  Background
+                </h2>
+                <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+                  {data.paragraphs.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
 
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="text-lg text-muted-foreground leading-relaxed mt-4"
-              >
-                I have worked on projects like a Student Management System and an
-                AI-based Career Assistant Platform, where I applied full stack
-                development, REST APIs, and GenAI tools to improve efficiency and
-                user engagement. I constantly explore new technologies and enjoy
-                learning through building.
-              </motion.p>
+                <div className="mt-8 flex flex-wrap gap-3 border-t border-border/70 pt-6">
+                  <Link to="/projects">
+                    <Button className="gradient-bg gap-2 text-primary-foreground">
+                      Explore Projects
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                  <a href={domainData.resumeUrl} target="_blank" rel="noopener noreferrer">
+                    <Button variant="outline" className="gap-2">
+                      <Download className="h-4 w-4" />
+                      Download Resume
+                    </Button>
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-border bg-card p-6 card-shadow sm:p-8 lg:col-span-5">
+                <div className="mb-5 flex items-center justify-between">
+                  <h2 className="text-lg font-semibold">Snapshot</h2>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                    Open to work
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  {quickFacts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="flex items-start gap-3.5 rounded-xl border border-border/70 bg-muted/25 p-3.5"
+                    >
+                      <div className="rounded-lg bg-primary/10 p-2 text-primary">
+                        <fact.icon className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                          {fact.label}
+                        </p>
+                        <p className="truncate text-sm font-medium text-foreground">
+                          {fact.value}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </AnimatedSection>
 
-          {/* Journey / Interests */}
-          <AnimatedSection className="mb-16" delay={0.1}>
-            <h3 className="text-2xl font-bold text-center mb-8">What I’m Interested In</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-              {interests.map((interest, index) => (
+          {/* Interests */}
+          <AnimatedSection className="mb-20" delay={0.1}>
+            <div className="mb-10 text-center">
+              <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-primary">
+                {"// Focus Areas"}
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                {data.interestsTitle}
+              </h2>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {data.interests.map((interest, index) => (
                 <motion.div
                   key={interest.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ y: -4 }}
-                  className="p-6 bg-card border border-border rounded-xl text-center card-shadow hover:glow-shadow transition-all duration-300"
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ delay: index * 0.08 }}
                 >
-                  <div className="inline-flex p-3 rounded-xl bg-primary/10 text-primary mb-4">
-                    <interest.icon className="h-6 w-6" />
+                  <SpotlightCard className="h-full p-6 hover:card-shadow">
+                    <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3 text-primary transition-transform duration-300 group-hover:scale-110">
+                      <interest.icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mb-2 font-semibold">{interest.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {interest.description}
+                    </p>
+                  </SpotlightCard>
+                </motion.div>
+              ))}
+            </div>
+          </AnimatedSection>
+
+          {/* Timeline */}
+          <AnimatedSection className="mb-20" delay={0.12}>
+            <div className="mb-10 text-center">
+              <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-primary">
+                {"// Milestones"}
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                {data.timelineTitle}
+              </h2>
+            </div>
+
+            <div className="relative mx-auto max-w-3xl space-y-6 border-l-2 border-border pl-6 sm:pl-8">
+              {data.timeline.map((item, idx) => (
+                <motion.div
+                  key={`${domain}-${item.title}`}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ delay: idx * 0.08, duration: 0.4 }}
+                  className="relative rounded-2xl border border-border bg-card p-5 card-shadow transition-colors hover:border-primary/40 sm:p-6"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="gradient-bg absolute -left-[33px] top-6 h-3.5 w-3.5 rounded-full ring-4 ring-background sm:-left-[41px]"
+                  />
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-medium text-primary">
+                      {item.period}
+                    </span>
+                    <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                      {item.badge}
+                    </span>
                   </div>
-                  <h4 className="font-semibold mb-2">{interest.title}</h4>
-                  <p className="text-sm text-muted-foreground">
-                    {interest.description}
+                  <h3 className="text-base font-semibold sm:text-lg">
+                    {item.title}
+                  </h3>
+                  <p className="mb-2 text-sm font-medium text-muted-foreground">
+                    {item.organization}
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
                   </p>
                 </motion.div>
               ))}
@@ -106,26 +194,54 @@ const About = () => {
           </AnimatedSection>
 
           {/* Tech Stack */}
-          <AnimatedSection delay={0.2}>
-            <h3 className="text-2xl font-bold text-center mb-8">Tech Stack</h3>
-            <div className="flex flex-wrap justify-center gap-3 max-w-2xl mx-auto">
-              {techStack.map((tech, index) => (
-                <motion.span
-                  key={tech.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{ scale: 1.05 }}
-                  className={`px-4 py-2 rounded-full font-medium text-sm ${tech.color} transition-transform cursor-default`}
-                >
-                  {tech.name}
-                </motion.span>
-              ))}
+          <AnimatedSection delay={0.15}>
+            <div className="rounded-3xl border border-border bg-card p-6 card-shadow sm:p-10">
+              <div className="mb-8 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <p className="mb-2 font-mono text-xs font-medium uppercase tracking-wider text-primary">
+                    {"// Toolbox"}
+                  </p>
+                  <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                    {data.toolboxTitle}
+                  </h2>
+                </div>
+                <Link to="/skills">
+                  <Button
+                    variant="ghost"
+                    className="gap-1.5 px-0 text-primary hover:bg-transparent hover:text-primary/80"
+                  >
+                    See all skills
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-3">
+                {data.stackGroups.map((group) => (
+                  <div
+                    key={group.label}
+                    className="rounded-2xl border border-border/70 bg-muted/20 p-5"
+                  >
+                    <h3 className="mb-3 font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                      {group.label}
+                    </h3>
+                    <div className="flex flex-wrap gap-2">
+                      {group.items.map((tech) => (
+                        <span
+                          key={tech.name}
+                          className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-transform hover:scale-105 ${tech.color}`}
+                        >
+                          {tech.name}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </AnimatedSection>
         </div>
-      </main>
+      </div>
     </PageTransition>
   );
 };

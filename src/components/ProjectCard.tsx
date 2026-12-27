@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, Lock, X } from "lucide-react";
+import { ExternalLink, Flame, Github, Lock, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,7 +14,7 @@ import {
 interface ProjectCardProps {
   title: string;
   description: string;
-  image: string;
+  image?: string;
   techStack: string[];
   githubUrl: string;
   liveUrl: string;
@@ -22,6 +22,7 @@ interface ProjectCardProps {
   lock?: boolean;
   featured?: boolean;
   tags?: string[];
+  category?: string;
 }
 
 export function ProjectCard({
@@ -38,13 +39,21 @@ export function ProjectCard({
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
     } else {
       document.body.style.overflow = "unset";
     }
     return () => {
       document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
 
@@ -64,11 +73,32 @@ export function ProjectCard({
               <Badge className="bg-primary text-primary-foreground hover:bg-primary font-semibold shadow-lg">Featured</Badge>
             </div>
           )}
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
+          {image ? (
+            <img
+              src={image}
+              alt={title}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-primary/20 via-card to-primary/5">
+              <div
+                className="absolute inset-0 opacity-30"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)",
+                  backgroundSize: "28px 28px",
+                }}
+              />
+              <div className="relative flex flex-col items-center gap-2 text-primary">
+                <div className="rounded-2xl border border-primary/25 bg-card/80 p-3.5 shadow-lg backdrop-blur-sm">
+                  <Flame className="h-7 w-7" />
+                </div>
+                <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Engineering Study
+                </span>
+              </div>
+            </div>
+          )}
           <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3 backdrop-blur-[2px]">
             {lock ? (
               <TooltipProvider>
@@ -170,13 +200,26 @@ export function ProjectCard({
                 <div className="overflow-y-auto">
                   <motion.div 
                     variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-                    className="relative h-54 sm:h-80 w-full bg-muted"
+                    className="relative h-56 sm:h-80 w-full bg-muted"
                   >
-                    <img
-                      src={image}
-                      alt={title}
-                      className="w-full h-full object-cover"
-                    />
+                    {image ? (
+                      <img
+                        src={image}
+                        alt={title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-primary/20 via-card to-primary/5">
+                        <div className="relative flex flex-col items-center gap-3 text-primary">
+                          <div className="rounded-2xl border border-primary/25 bg-card/80 p-5 shadow-lg backdrop-blur-sm">
+                            <Flame className="h-10 w-10" />
+                          </div>
+                          <span className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                            Engineering Case Study
+                          </span>
+                        </div>
+                      </div>
+                    )}
                   </motion.div>
 
                   <div className="p-6">

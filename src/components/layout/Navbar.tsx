@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { DomainSwitcher } from "@/components/DomainSwitcher";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,11 @@ const navItems = [
   { path: "/contact", label: "Contact" },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenCommand?: () => void;
+}
+
+export function Navbar({ onOpenCommand }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -35,32 +40,38 @@ export function Navbar() {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "glass-effect py-3" : "bg-transparent py-5"
+        "fixed left-0 right-0 top-0 z-50 transition-all duration-300",
+        isScrolled
+          ? "border-b border-border/70 bg-background/90 py-3 backdrop-blur-md"
+          : "bg-transparent py-5"
       )}
     >
-      <nav className="container flex items-center justify-between">
-        <NavLink to="/" className="flex items-center gap-2">
+      <nav className="container flex items-center justify-between gap-4">
+        {/* Brand */}
+        <NavLink to="/" className="group flex items-center gap-2.5">
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="text-xl font-bold tracking-tight"
+            className="gradient-bg flex h-8 w-8 items-center justify-center rounded-lg font-mono text-sm font-bold text-primary-foreground shadow-sm shadow-primary/25"
           >
-            <span className="gradient-text">Portfolio</span>
+            A
           </motion.div>
+          <span className="text-base font-bold tracking-tight">
+            Arunkumar<span className="text-primary">.</span>
+          </span>
         </NavLink>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden items-center gap-1 rounded-full border border-border/70 bg-card/70 p-1 backdrop-blur-md md:flex">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
               className={({ isActive }) =>
                 cn(
-                  "relative px-4 py-2 text-sm font-medium transition-colors rounded-lg",
+                  "relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
                   isActive
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
@@ -73,29 +84,66 @@ export function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="activeNav"
-                      className="absolute inset-0 bg-primary/10 rounded-lg -z-10"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-primary/10"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 30,
+                      }}
                     />
                   )}
                 </>
               )}
             </NavLink>
           ))}
-          <div className="ml-2">
-            <ThemeToggle />
-          </div>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Desktop Controls */}
+        <div className="hidden items-center gap-2 md:flex">
+          <DomainSwitcher />
+          {onOpenCommand && (
+            <button
+              type="button"
+              onClick={onOpenCommand}
+              className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card/70 px-3 text-xs text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary/40 hover:text-foreground"
+              aria-label="Open command menu"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <kbd className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                Ctrl K
+              </kbd>
+            </button>
+          )}
+          <ThemeToggle />
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-1.5 md:hidden">
+          <DomainSwitcher compact />
+          {onOpenCommand && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onOpenCommand}
+              className="h-9 w-9 rounded-full"
+              aria-label="Open command menu"
+            >
+              <Search className="h-4 w-4" />
+            </Button>
+          )}
           <ThemeToggle />
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="h-9 w-9"
+            className="h-9 w-9 rounded-full"
+            aria-label="Toggle navigation menu"
           >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </Button>
         </div>
       </nav>
@@ -107,22 +155,22 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden glass-effect border-t border-border"
+            transition={{ duration: 0.25 }}
+            className="overflow-hidden border-b border-border bg-background/95 backdrop-blur-xl md:hidden"
           >
-            <div className="container py-4 flex flex-col gap-1">
+            <div className="container flex flex-col gap-1 py-4">
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.path}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  transition={{ delay: index * 0.04 }}
                 >
                   <NavLink
                     to={item.path}
                     className={({ isActive }) =>
                       cn(
-                        "block px-4 py-3 text-sm font-medium rounded-lg transition-colors",
+                        "block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
                         isActive
                           ? "bg-primary/10 text-primary"
                           : "text-muted-foreground hover:bg-secondary hover:text-foreground"
